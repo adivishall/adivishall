@@ -111,11 +111,15 @@ minutes, injuries and prices, starting from their real squad and the game's budg
 
 - **Built:** Monte Carlo player-points forecasts feed a multi-gameweek mixed-integer planner
   (HiGHS), every plan is compared with doing nothing, and an independent validator replays it
-  through the rules. FastAPI, PostgreSQL, Redis/RQ workers, Next.js.
+  through the rules. A Mini-League room follows a league's standings and rivals' public picks,
+  and every transfer plan can be scored against up to five of those rivals on the same
+  simulation samples. FastAPI, PostgreSQL, Redis/RQ workers, Next.js.
 - **Evidence:** a walk-forward backtest over 114 past gameweeks (three seasons) with zero
   look-ahead violations. Those seasons also shaped the design, so they are not a held-out test;
   forecasts for the current season are recorded before each deadline and scored afterwards.
-- **Status:** runs locally with Docker Compose. No public demo.
+- **Status:** runs locally with Docker Compose. An invite-only beta of the web app is hosted on
+  Vercel, but its API runs on my own machine through a tunnel, so it works only while that
+  machine is up.
 
 ### [Two-Wheeler Safety](https://github.com/adivishall/two-wheeler-safety): traffic-violation review prototype · Python
 
@@ -129,24 +133,53 @@ bike, that a human reviewer can check: the right plate attached to the right rid
 - **Status:** a prototype review assistant, not an enforcement system. `make demo` runs the
   dashboard on synthetic data without model weights.
 
+## Team and course projects
+
+- **[TrustLedger X](https://github.com/adivishall/trustledger-x)** (C++17, TypeScript): a
+  double-entry ledger in which every recorded change can be checked later, extended from a
+  team OOP course project. Changes go into a SHA-256 hash chain with Merkle checkpoints
+  (following RFC 9162's construction) signed with Ed25519, large payments need two or three
+  signed approvals, and a standalone verifier checks an exported evidence package offline; the
+  cryptographic primitives come from OpenSSL. 78 test cases (5,887 checks) pass in CI. It is an
+  academic prototype on one host: the keys and the default witness live on the same machine, so
+  it detects edits to recorded history, not a rollback by whoever controls that machine. Runs
+  locally; no public demo.
+- **[MarketPulse](https://github.com/adivishall/marketpulse)** (Python, TypeScript): a
+  four-person DBMS course project. A virtual-money trading app for 30 NSE stocks with a Flask
+  and MySQL API, a TypeScript/Vite front end and prices fetched from Yahoo Finance through
+  yfinance; sales are matched to purchases first in, first out, and it has rule-based price
+  alerts and paper-trading competitions. My part was the price pipeline, market pages,
+  watchlist, sign-in, front-end structure and integration. `npm run dev:mock` runs the whole UI
+  on synthetic prices; no hosted demo.
+- **[ExoScope](https://github.com/adivishall/exoscope)** (Python): a four-person Discrete
+  Mathematics course project. A Streamlit app that searches Kepler and TESS light curves for
+  repeating transit dips, comparing Astropy's Box Least Squares with the group's own detector,
+  which estimates the period with an approximate GCD. On nine already-known planets, one quarter
+  or sector each, BLS recovers the catalogued period within 0.22%; it finds known planets, not
+  new ones. 94 tests, and the evaluation regenerates offline. Runs locally; no hosted demo.
+
+## Contributions
+
+- **[VerifyOnce](https://github.com/yuktaa28/VerifyOnce)** by
+  [yuktaa28](https://github.com/yuktaa28): a hackathon prototype that verifies a citizen's
+  documents once and reuses the result across government schemes (FastAPI, Gemini, React). I
+  redesigned its React citizen and officer pages: the layout and design system, search, filters
+  and sorting on the officer queue, and the new interface text in English, Hindi and Marathi
+  ([d37b151](https://github.com/yuktaa28/VerifyOnce/commit/d37b151)).
+
 ## Tools
 
 **Used in the projects above**
 
-- **Languages:** Go, C++17, Python
+- **Languages:** Go, C++17, Python, TypeScript
 - **Systems and backend:** Raft consensus, LSM storage (WAL, SSTables, compaction, MANIFEST),
-  binary protocols over TCP, FastAPI, PostgreSQL, Redis/RQ, SQLite, Flask, Docker Compose
+  binary protocols over TCP, FastAPI, Flask, PostgreSQL, MySQL, SQLite, Redis/RQ, Docker Compose
+- **Integrity and cryptography:** hash chains and Merkle trees, Ed25519 signatures, OpenSSL
 - **ML, vision and optimization:** YOLOv8 (Ultralytics), OpenCV, EasyOCR, Hungarian
-  assignment, Monte Carlo simulation, mixed-integer programming (HiGHS)
+  assignment, Monte Carlo simulation, mixed-integer programming (HiGHS), light-curve analysis
+  with Astropy and Lightkurve
 - **Testing and measurement:** deterministic simulation and fault injection, linearizability
   checking, differential testing against oracles, mutation testing, fuzzing, ASan/UBSan, pytest
   and Hypothesis, mypy, GitHub Actions
 
-**Used in less depth:** TypeScript, Next.js and React (the FPL Copilot web front end)
-
-## Currently
-
-- Quorum: engine checkpoints and streamed snapshot installation
-  ([#27](https://github.com/adivishall/quorum/pull/27)), the next stage of running the LSM engine
-  under Raft.
-- FPL Copilot: scoring its forecasts against the 2026–27 season as results come in.
+**Web front ends:** React, Next.js and Vite (FPL Copilot, TrustLedger X, MarketPulse)
